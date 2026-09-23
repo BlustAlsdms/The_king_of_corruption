@@ -47,7 +47,7 @@ public class Lable_Walking : MonoBehaviour
         // 플레이어 이동시 발생하는 마찰력 저항 명령어
         if (Input.GetButtonUp("Horizontal"))
         {
-            rigid.velocity = new Vector2(rigid.velocity.normalized.x * 0.5f, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(rigid.linearVelocity.normalized.x * 0.5f, rigid.linearVelocity.y);
         }
 
         // 방향전환
@@ -117,14 +117,14 @@ public class Lable_Walking : MonoBehaviour
         float h = Input.GetAxisRaw("Horizontal");
         rigid.AddForce(Vector2.right * h, ForceMode2D.Impulse);
 
-        if (rigid.velocity.x > maxSpeed)
+        if (rigid.linearVelocity.x > maxSpeed)
         {
-            rigid.velocity = new Vector2(maxSpeed, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(maxSpeed, rigid.linearVelocity.y);
             animator.SetBool("Rebel_run", true);
         }
-        else if (rigid.velocity.x < maxSpeed * (-1))
+        else if (rigid.linearVelocity.x < maxSpeed * (-1))
         {
-            rigid.velocity = new Vector2(maxSpeed * (-1), rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(maxSpeed * (-1), rigid.linearVelocity.y);
             animator.SetBool("Rebel_run", true);
         }
         else
@@ -134,18 +134,18 @@ public class Lable_Walking : MonoBehaviour
 
         if (isAttacking)
         {
-            rigid.velocity = new Vector2(attackDirection.x * attackMoveSpeed, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(attackDirection.x * attackMoveSpeed, rigid.linearVelocity.y);
         }
         else
         {
             // isAttacking 상태가 아닐 때는 기본 속도로 이동하도록 설정
             float h1 = Input.GetAxisRaw("Horizontal");
-            rigid.velocity = new Vector2(h1 * maxSpeed, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(h1 * maxSpeed, rigid.linearVelocity.y);
         }
 
         Debug.DrawRay(rigid.position, Vector3.down, new Color(0, 1, 0));
         RaycastHit2D rayHit = Physics2D.Raycast(rigid.position, Vector3.down, 1, LayerMask.GetMask("Platform"));
-        if (rigid.velocity.y < 0)
+        if (rigid.linearVelocity.y < 0)
         {
             if (rayHit.collider != null)
             {

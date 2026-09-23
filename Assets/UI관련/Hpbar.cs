@@ -9,8 +9,6 @@ public class Hpbar : MonoBehaviour
     [SerializeField]
     private Slider hpbar;
 
-    
-
     private float maxHp = 100;
     private float curHp = 100;
     private float imsi;
@@ -19,6 +17,8 @@ public class Hpbar : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
+        Debug.Log(hpbar);
         hpbar.value = (float) curHp / (float) maxHp;
         imsi = hpbar.value; // 초기값 설정
     }

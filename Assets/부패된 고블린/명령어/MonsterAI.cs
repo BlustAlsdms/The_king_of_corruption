@@ -64,7 +64,7 @@ public class MonsterAI : MonoBehaviour
     //바닥 감지 선
     void FixedUpdate()
     {
-        rigid.velocity = new Vector2(nextMoce, rigid.velocity.y);
+        rigid.linearVelocity = new Vector2(nextMoce, rigid.linearVelocity.y);
 
         Vector2 frontVec = new Vector2(rigid.position.x + nextMoce * 0.8f, rigid.position.y - 0.7f);
         Debug.DrawRay(frontVec, Vector3.down, new Color(0, 1, 0));

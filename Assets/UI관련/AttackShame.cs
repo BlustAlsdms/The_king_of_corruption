@@ -15,6 +15,6 @@ public class AttackShame : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        GetComponent<Text>().text = Attack_Shamel.ToString();
+        GetComponent<Text>().text = $"°ø°Ý·Â : {Attack_Shamel.ToString()}";
     } 
 }

@@ -48,7 +48,7 @@ public class Monster : MonoBehaviour
 
     void FixedUpdate()
     {
-        rigid.velocity = new Vector2(nextMoce, rigid.velocity.y);
+        rigid.linearVelocity = new Vector2(nextMoce, rigid.linearVelocity.y);
 
         Vector2 frontVec = new Vector2(rigid.position.x + nextMoce * 0.8f, rigid.position.y - 0.7f);
         Debug.DrawRay(frontVec, Vector3.down, new Color(0, 1, 0));
@@ -135,12 +135,12 @@ public class Monster : MonoBehaviour
         PlayAnimation(0);
         isAttacking = true;
         nextAttackTime = Time.time + attackCooldown;
-        Invoke("Attack2", 0.9f); // animationDurationÀº 0¹ø µ¿ÀÛÀÇ ±æÀÌÀÔ´Ï´Ù.
+        Invoke("Attack2", 0.9f); // animationDurationï¿½ï¿½ 0ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
 
 
     }
-    //ºÎÆÐÀÇ ¿Õ °ø°Ý
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     private void Attack2()
     {
         Collider2D[] collider2Ds = Physics2D.OverlapBoxAll(pos.position, boxSize, 0);
@@ -153,7 +153,7 @@ public class Monster : MonoBehaviour
                 target.GetComponent<Hpbar>().Goblindamaged();
             }
         }
-        isAttacking = false; // °ø°ÝÀÌ ³¡³­ ÈÄ false·Î ¼³Á¤
+        isAttacking = false; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     }
     private void PlayAnimation(int atkNum)
     {
@@ -162,7 +162,7 @@ public class Monster : MonoBehaviour
     }
     private IEnumerator ResetAttack()
     {
-        // ÄðÅ¸ÀÓ ¸¸Å­ ´ë±â ÈÄ isAttacking º¯¼ö¸¦ false·Î º¯°æÇÏ¿© ´Ù½Ã °ø°Ý °¡´ÉÇÏµµ·Ï ¼³Á¤
+        // ï¿½ï¿½Å¸ï¿½ï¿½ ï¿½ï¿½Å­ ï¿½ï¿½ï¿½ ï¿½ï¿½ isAttacking ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ falseï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         yield return new WaitForSeconds(attackCooldown);
         isAttacking = false;
     }

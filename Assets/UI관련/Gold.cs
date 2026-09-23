@@ -15,7 +15,8 @@ public class Gold : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        GetComponent<Text>().text = Gold1.ToString();
+        GetComponent<Text>().text = $"°ñµå : {Gold1.ToString()}";
+        Gold1.ToString();
     }
     public void GoldUp()
     {
